@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aurora -The Dawn- グッズ計算機</title>
 <meta name="claude:search" content="STARGLOW 1st Arena Tour 2027「Aurora -The Dawn-」公式グッズの2次事前EC販売向け購入計算機。商品ごとにサイズ・カラー・メンバーと個数を選ぶと合計金額と、税込8,000円ごとにもらえるアクリルステッカーの枚数、次の1枚まであといくらかが分かる。オーロラ色の夜空のような濃紺の画面で、商品写真つきのカードと下部の合計バーで構成された買い物シミュレーター。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,7 +71,10 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 .lim{font-size:12px;color:var(--mute);margin-top:4px}
 .lim.max{color:var(--pk)}
 </style>
-<main class="wrap" id="list"></main>
+<nav class="filters" aria-label="商品カテゴリー"><div class="wrap filter-inner">
+<button type="button" data-filter="all" aria-pressed="true">すべて</button><button type="button" data-filter="0" aria-pressed="false">2次追加</button><button type="button" data-filter="1" aria-pressed="false">メンバー制作</button><button type="button" data-filter="2" aria-pressed="false">ツアーグッズ</button><button type="button" data-filter="selected" aria-pressed="false">選択済み <span id="filter-count">0</span></button>
+</div></nav>
+<main class="wrap" id="list"></main><p class="wrap empty" id="filter-empty" hidden>まだ商品が選択されていません。</p>
 
 <style>
 .sum{margin-top:28px;background:var(--bg2);border-radius:18px;padding:20px}
@@ -96,37 +99,39 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 .note{margin:26px 0 0;font-size:14px;color:var(--mute)}
 .note ul{padding-left:1.2em;margin:6px 0}
 </style>
-<section class="wrap">
+<dialog id="basket" aria-labelledby="basket-title"><div class="sheet-head"><strong id="basket-title">購入リスト</strong><button type="button" id="close-basket" aria-label="購入リストを閉じる">閉じる ×</button></div>
  <div class="sum" id="sum">
  <div id="cap">
   <h2>購入リスト</h2>
   <p class="ttl" id="ttl"></p>
   <div class="big">
-   <div><small>合計（税込）</small><b id="tot">¥0</b></div>
+   <div><small>商品合計（税込）</small><b id="tot">¥0</b></div>
    <div class="s"><small>アクリルステッカー</small><b id="stk">0枚</b></div>
    <div><small>次の1枚まで</small><b id="nx">¥8,000</b></div>
   </div>
+  <div class="shipping"><span>送料（1注文） <b id="shipping">¥0</b></span><strong>お支払予定額 <b id="pay">¥0</b></strong></div><p class="fee-note">送料はステッカー特典の対象外です。</p>
   <ul id="rows"></ul>
   </div>
   <div class="acts">
-   <button class="p" id="sv" type="button">画像を保存（共有シート）</button>
-   <button class="x" id="px" type="button">𝕏 に画像を投稿</button>
+   <button class="p" id="sv" type="button">画像を保存</button>
+   <button class="x" id="px" type="button">𝕏 に共有</button>
    <button id="cp" type="button">リストをコピー</button>
    <button id="rs" type="button">リセット</button>
   </div>
-  <p id="shot" role="status"></p>
+  <p class="fee-note">スマホでは共有シートから「画像を保存」または「X」を選択できます。</p><p id="shot" role="status"></p>
   <div id="pv" hidden></div>
  </div>
- <div class="note">
+ </dialog>
+<section class="wrap"><div class="note">
   <b>注意事項（告知より）</b>
   <ul>
    <li>お一人様各商品3点まで。メンバー別の商品はメンバーごとに3点まで。STARGLOW OFFICIAL LIGHT STICKは1点まで。</li>
    <li>サイズ・カラー違いはこの計算機では「同じ商品で合計3点まで」として数えています。</li>
    <li>特典はこのツアーグッズのみが対象で、他の商品とは合算できません。カートや確認メールには表示されず、商品と一緒に届きます。全18種からランダム、数量限定で上限に達し次第終了。</li>
    <li>決済はクレジットカード・Paidy。発送日の異なる商品と同時注文すると、すべて揃ってからの発送になります。</li>
-   <li>非公式のファンツールです。</li>
+   <li>送料は国内配送・1注文770円で試算しています。<a href="https://bmsg.shop/policies/legal-notice" target="_blank" rel="noopener">送料の公式案内</a></li><li>非公式のファンツールです。</li>
   </ul>
- </div>
+ <p class="official"><a href="https://bmsg.shop/collections/starglow" target="_blank" rel="noopener">BMSG SHOPでグッズを見る ↗</a> <a href="https://starglow.tokyo/news/goods/1657/" target="_blank" rel="noopener">公式販売案内 ↗</a></p></div>
 </section>
 
 <style>
@@ -139,11 +144,43 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 .bar a{color:#6fe3ff;font-size:14px;white-space:nowrap}
 </style>
 <div class="bar"><div class="wrap">
- <div><div class="t" id="bt">¥0</div></div>
+ <div><div class="bar-count" id="bc">0点・商品合計</div><div class="t" id="bt">¥0</div><div class="bar-count" id="bpay">送料込み ¥0</div></div>
  <div class="m"><div id="bm">あと¥8,000でステッカー1枚</div><div class="pg"><i id="bp"></i></div></div>
- <a href="#sum">リスト</a>
+ <button type="button" id="open-basket" aria-haspopup="dialog">リスト <span aria-hidden="true">⌃</span></button>
 </div></div>
+<dialog id="photo-dialog" aria-label="商品画像"><div class="photo-head"><strong id="photo-name"></strong><button type="button" id="close-photo" aria-label="画像を閉じる">閉じる ×</button></div><img id="photo-large" alt=""></dialog>
+<style>
 
+[hidden]{display:none!important}
+a{color:var(--cy)}
+@media(max-width:700px){
+.hero{padding:19px 0 16px}.hero .wrap{grid-template-columns:minmax(0,1fr) 76px;gap:10px;align-items:center}.hero h1{font-size:clamp(23px,5.7vw,32px)}.hero h1 span{margin-top:5px;font-size:.65em}.hero small{font-size:11px;line-height:1.4;margin-bottom:5px}.hero .facts{font-size:12px;line-height:1.5;margin-top:8px;gap:3px;display:grid}.hero img{width:76px;height:76px;object-fit:contain;box-shadow:none;border-radius:7px}
+.sec{padding:15px 0 6px}.sec h2{font-size:22px;margin-bottom:10px}.it{grid-template-columns:80px minmax(0,1fr);gap:9px;padding:10px}.it img{width:80px;height:80px}.vr{gap:4px}.vr span{overflow-wrap:anywhere}.st output{width:24px}
+}
+.filters{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.filter-inner{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.filter-inner::-webkit-scrollbar{display:none}
+.filters button{flex:none;white-space:nowrap;min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--card);border-radius:9px;font-size:13px}
+.filters button[aria-pressed=true]{background:var(--cy);color:var(--bg);font-weight:700;border-color:var(--cy)}
+.st button{width:44px;height:44px;flex:none}.st{flex:none}
+.photo-btn{padding:0;border:0;border-radius:10px;background:none;position:relative;align-self:start}
+.photo-btn img{display:block}.photo-btn::after{content:'＋';position:absolute;right:2px;bottom:2px;background:#050818d9;color:white;border-radius:5px;width:20px;height:20px;line-height:20px;font-size:14px}
+.bar .wrap{gap:8px;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.bar .t{font-size:clamp(21px,5vw,26px);white-space:nowrap}.bar-count{font-size:11px;color:#c4cdf5;white-space:nowrap}.bar .m{font-size:12px;line-height:1.35}.bar button{min-height:44px;flex:none;background:#6fe3ff;color:#04122a;border:0;border-radius:9px;padding:0 10px;font-size:13px;font-weight:700;white-space:nowrap}
+body{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
+dialog{color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:18px 18px 0 0;max-width:680px;width:100%;max-height:92vh;max-height:92dvh;margin:auto auto 0;padding:0 0 env(safe-area-inset-bottom);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#000a}
+.sheet-head,.photo-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 16px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.sheet-head button,.photo-head button{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);white-space:nowrap}
+.sum{margin:0;padding:14px 16px 20px;border-radius:0}.sum h2{font-size:24px}.sum .big{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}.big div{padding:10px 8px}.big small{font-size:11px;line-height:1.35}.big b{font-size:clamp(17px,5vw,30px);overflow-wrap:anywhere}
+.shipping{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px;align-items:center}.shipping strong{font-size:16px}.fee-note{font-size:11px;color:var(--mute);margin:2px 0 12px}
+#rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;align-items:center;padding:10px 0}.row-name{font-weight:700;overflow-wrap:anywhere}.row-price{white-space:nowrap;text-align:right}.row-edit{grid-column:1/-1;display:flex;align-items:center;gap:8px;justify-content:space-between}.row-edit .remove{min-height:44px;background:none;color:var(--mute);border:0;text-decoration:underline;font-size:13px}.row-edit .st{margin-left:auto}.row-edit .st button{font-size:20px}.row-qty{font-size:13px;color:var(--mute)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.acts button{border-radius:9px;padding:8px;font-size:14px;min-height:44px}.acts button:disabled{opacity:.55}
+.official{display:flex;flex-wrap:wrap;gap:12px}.official a{padding:10px 0}.note{margin-top:18px}
+#photo-dialog{margin:auto;border-radius:14px;max-width:min(94vw,600px);width:94vw;padding:0}#photo-large{display:block;width:100%;max-height:75vh;object-fit:contain;background:white}
+@media(min-width:701px){dialog#basket{margin:auto;border-radius:18px}}
+
+</style>
 <script>
 {
 const M=['RUI','TAIKI','KANON','GOICHI','ADAM'];
@@ -164,12 +201,19 @@ const used=it=>vs(it).reduce((s,v)=>s+(q[it.id+'|'+v]||0),0);
 const cap=(it,v)=>{const m=it.max||3;if(it.per)return m-(q[it.id+'|'+v]||0);return m-used(it)};
 
 const list=document.getElementById('list');
-list.innerHTML=G.map(g=>`<section class="sec"><h2>${g.h}</h2><div class="grid">${g.l.map(it=>`
-<article class="it" id="c-${it.id}"><img src="img/${it.id}.webp" alt="" loading="lazy"><div>
+list.innerHTML=G.map((g,gi)=>`<section class="sec" data-group="${gi}"><h2>${g.h}</h2><div class="grid">${g.l.map(it=>`
+<article class="it" id="c-${it.id}"><button type="button" class="photo-btn" data-photo="${it.id}" aria-label="${it.n} の画像を拡大"><img src="img/${it.id}.webp" alt="${it.n}" loading="lazy"></button><div>
 ${it.by?`<span class="by">${it.by.includes('限定')?it.by:'Produced by '+it.by}</span>`:''}<h3>${it.n}</h3><div class="pr">${y(it.p)}</div>
 ${vs(it).map(v=>`<div class="vr"><span>${v||'数量'}</span><div class="st"><button data-k="${it.id}|${v}" data-d="-1" aria-label="${it.n} ${v} を減らす">−</button><output id="o-${it.id}-${v}">0</output><button data-k="${it.id}|${v}" data-d="1" aria-label="${it.n} ${v} を増やす">+</button></div></div>`).join('')}
 <div class="lim" id="l-${it.id}"></div></div></article>`).join('')}</div></section>`).join('');
 
+let filter='all';
+function applyFilter(){let count=0;for(const sec of list.querySelectorAll('.sec')){let shown=0;for(const card of sec.querySelectorAll('.it')){const it=ALL.find(x=>'c-'+x.id===card.id);const selected=used(it)>0;if(selected)count++;card.hidden=filter==='selected'&&!selected;if(!card.hidden)shown++}sec.hidden=filter==='selected'?shown===0:filter!=='all'&&sec.dataset.group!==filter}document.getElementById('filter-count').textContent=count;document.getElementById('filter-empty').hidden=filter!=='selected'||count>0}
+const basket=document.getElementById('basket'),photo=document.getElementById('photo-dialog');
+let scrollYBefore=0;function lock(){scrollYBefore=window.scrollY;document.body.style.overflow='hidden'}function unlock(){document.body.style.overflow='';window.scrollTo(0,scrollYBefore)}
+document.getElementById('open-basket').addEventListener('click',()=>{lock();basket.showModal();basket.scrollTop=0;warm()});document.getElementById('close-basket').addEventListener('click',()=>basket.close());basket.addEventListener('close',unlock);
+photo.addEventListener('close',unlock);document.getElementById('close-photo').addEventListener('click',()=>photo.close());for(const d of [basket,photo])d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
+document.querySelector('.filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;for(const el of document.querySelectorAll('[data-filter]'))el.setAttribute('aria-pressed',String(el===b));applyFilter();const nav=document.querySelector('.filters');if(nav.getBoundingClientRect().top<=0)window.scrollTo(0,nav.offsetTop)});
 function draw(){
  let tot=0;const rows=[];
  for(const it of ALL){
@@ -177,45 +221,42 @@ function draw(){
    const k=it.id+'|'+v,n=q[k]||0;
    document.getElementById(`o-${it.id}-${v}`).textContent=n;
    for(const b of document.querySelectorAll(`[data-k="${CSS.escape(k)}"]`))b.disabled=+b.dataset.d<0?n<=0:cap(it,v)<=0;
-   if(n){tot+=n*it.p;rows.push([it.n+(v?`（${v}）`:''),n,n*it.p])}
+   if(n){tot+=n*it.p;rows.push([it.n+(v?`（${v}）`:``),n,n*it.p,k,it.p])}
   }
   const u=used(it),m=it.max||3,lim=document.getElementById('l-'+it.id);
   document.getElementById('c-'+it.id).classList.toggle('on',u>0);
   const full=it.per?vs(it).some(v=>(q[it.id+'|'+v]||0)>=m):u>=m;
-  lim.textContent=it.per?`メンバーごとに${m}点まで`:`${m}点まで`+(it.v?'（全種合計）':'');
+  lim.textContent=it.per?`選択 ${u}点・各メンバー${m}点まで`:`${u} / ${m}点`+(it.v?"（全種合計）":"");
   lim.classList.toggle('max',full);
  }
  const s=Math.floor(tot/8000),r=8000-tot%8000;
  document.getElementById('tot').textContent=y(tot);
  document.getElementById('stk').textContent=s+'枚';
  document.getElementById('nx').textContent=y(r);
- document.getElementById('bt').textContent=y(tot);
- document.getElementById('bm').textContent=(s?`ステッカー${s}枚 ・ `:'')+`あと${y(r)}で${s+1}枚目`;
+ document.getElementById('bt').textContent=y(tot);const shipping=tot?770:0,n=rows.reduce((a,r)=>a+r[1],0);document.getElementById('shipping').textContent=y(shipping);document.getElementById('pay').textContent=y(tot+shipping);document.getElementById('bc').textContent=n+'点・商品合計';document.getElementById('bpay').textContent='送料込み '+y(tot+shipping);
+ document.getElementById('bm').textContent=`特典 ${s}枚・あと${y(r)}で${s+1}枚目`;
  document.getElementById('bp').style.width=(tot%8000)/80+'%';
- document.getElementById('rows').innerHTML=rows.length?rows.map(r=>`<li><span>${r[0]} × ${r[1]}</span><span>${y(r[2])}</span></li>`).join(''):'<li class="empty">まだ何も選んでいません</li>';
+ document.getElementById('rows').innerHTML=rows.length?rows.map(r=>`<li><span class="row-name">${r[0]}</span><span class="row-price">${y(r[2])}</span><div class="row-edit"><span class="row-qty">単価 ${y(r[4])} × ${r[1]}</span><div class="st"><button type="button" data-k="${r[3]}" data-d="-1" aria-label="${r[0]} を減らす">−</button><output>${r[1]}</output><button type="button" data-k="${r[3]}" data-d="1" aria-label="${r[0]} を増やす" ${cap(ALL.find(it=>it.id===r[3].split("|")[0]),r[3].split("|")[1])<=0?"disabled":""}>+</button></div><button class="remove" type="button" data-remove="${r[3]}" aria-label="${r[0]} を削除">削除</button></div></li>`).join(''):'<li class="empty">まだ何も選んでいません</li>';
  try{localStorage.setItem(K,JSON.stringify(q))}catch(e){}
- return {tot,s,rows};
+ applyFilter();return {tot,s,rows};
 }
 
-list.addEventListener('click',e=>{
- const b=e.target.closest('button[data-k]');if(!b)return;
+list.addEventListener('click',e=>{const p=e.target.closest('[data-photo]');if(p){const it=ALL.find(x=>x.id===p.dataset.photo);document.getElementById('photo-name').textContent=it.n;const im=document.getElementById('photo-large');im.src='img/'+it.id+'.webp';im.alt=it.n;lock();photo.showModal();return}changeQty(e)});
+document.getElementById('rows').addEventListener('click',changeQty);
+function changeQty(e){const remove=e.target.closest('[data-remove]');if(remove){delete q[remove.dataset.remove];draw();invalidate();return}const b=e.target.closest('button[data-k]');if(!b)return;
  const k=b.dataset.k,d=+b.dataset.d,[id,v]=k.split('|'),it=ALL.find(x=>x.id===id);
  if(d>0&&cap(it,v)<=0)return;
- q[k]=Math.max(0,(q[k]||0)+d);if(!q[k])delete q[k];draw();
-});
+ q[k]=Math.max(0,(q[k]||0)+d);if(!q[k])delete q[k];draw();invalidate();
+}
 
 const cp=document.getElementById('cp');
 cp.addEventListener('click',async()=>{
  const {tot,s,rows}=draw();
- const t=['Aurora -The Dawn- 購入リスト',...rows.map(r=>`・${r[0]} ×${r[1]} ${y(r[2])}`),`合計 ${y(tot)}／ステッカー ${s}枚`].join('\n');
+ const t=['Aurora -The Dawn- 購入リスト',...rows.map(r=>`・${r[0]} ×${r[1]} ${y(r[2])}`),`商品合計 ${y(tot)}／ステッカー ${s}枚`,`送料 ${y(tot?770:0)}／支払予定 ${y(tot+(tot?770:0))}`].join('\n');
  try{await navigator.clipboard.writeText(t);cp.textContent='コピーしました'}catch(e){cp.textContent='コピーできませんでした'}
  setTimeout(()=>cp.textContent='リストをコピー',1800);
 });
-const rs=document.getElementById('rs');let arm=0;
-rs.addEventListener('click',()=>{
- if(!arm){arm=1;rs.textContent='もう一度押すと全部消えます';setTimeout(()=>{arm=0;rs.textContent='リセット'},2500);return}
- q={};arm=0;rs.textContent='リセット';draw();
-});
+const rs=document.getElementById('rs');rs.addEventListener('click',()=>{if(!Object.keys(q).length)return;if(!confirm('購入リストをすべてリセットしますか？'))return;q={};draw();invalidate()});
 draw();
 
 /* 画像保存：iPhoneは押してから時間が経つと共有シートが開かないので、リストが見えている間に裏で作っておく */
@@ -235,7 +276,7 @@ function build(){
   const r=capEl.getBoundingClientRect(),w=r.width+40,h=r.height+80;
   const sc=Math.max(1,Math.min(2,4096/w,4096/h,Math.sqrt(16e6/(w*h))));
   const c=await html2canvas(capEl,{backgroundColor:bg,scale:sc,logging:false,
-   onclone:d=>{const t=d.getElementById('ttl'),n=new Date();t.style.display='block';t.textContent=`STARGLOW 1st Arena Tour 2027 Aurora -The Dawn- ・ ${n.getFullYear()}/${n.getMonth()+1}/${n.getDate()}`;d.getElementById('cap').style.padding='20px'},
+   onclone:d=>{const t=d.getElementById('ttl'),n=new Date();t.style.display='block';t.textContent=`STARGLOW 1st Arena Tour 2027 Aurora -The Dawn- ・ ${n.getFullYear()}/${n.getMonth()+1}/${n.getDate()}`;d.getElementById('cap').style.padding='16px';d.querySelectorAll('#rows .row-edit').forEach(el=>{el.querySelector('.st')?.remove();el.querySelector('.remove')?.remove()})},
    ignoreElements:el=>el.tagName!=='STYLE'&&document.body.contains(el)&&el!==capEl&&!capEl.contains(el)&&!el.contains(capEl)});
   const blob=await new Promise((ok,ng)=>c.toBlob(b=>b?ok(b):ng(new Error('blob')),'image/png'));
   const res={k,c,f:new File([blob],FN,{type:'image/png'})};
@@ -246,10 +287,9 @@ function build(){
  p.then(()=>{if(pend&&pend.k===k)pend=null},()=>{if(pend&&pend.k===k)pend=null});
  return p;
 }
-let vis=false,wt=null;
-function warm(){clearTimeout(wt);if(!canFiles)return;wt=setTimeout(()=>{if(vis&&Object.keys(q).length)build().catch(()=>{})},700)}
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{vis=es.some(e=>e.isIntersecting);if(vis)warm()});io.observe(sumEl)}
-list.addEventListener('click',warm);
+let wt=null;
+function warm(){clearTimeout(wt);if(!canFiles||!basket.open||!Object.keys(q).length)return;wt=setTimeout(()=>build().catch(()=>{}),100)}
+function invalidate(){cache=null;pv.hidden=true;pv.innerHTML='';st('');warm()}
 const shot=document.getElementById('shot'),pv=document.getElementById('pv');
 let stT=null;
 function st(m){shot.textContent=m||'';clearTimeout(stT);if(m)stT=setTimeout(()=>shot.textContent='',4000)}
@@ -258,7 +298,7 @@ function preview(c,note){pv.innerHTML=`<img src="${c.toDataURL('image/png')}" al
 function dl(f){const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=FN;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 async function openShare(btn,data,ok){
  try{await navigator.share(data);st(ok)}
- catch(e){if(e&&e.name==='AbortError'){st('共有をキャンセルしました。');return}btn.classList.add('ready');st('画像ができました。もう一度押すと共有シートが開きます。')}
+ catch(e){if(e&&e.name==='AbortError'){st('共有をキャンセルしました。');return}if(cache){preview(cache.c,'共有できない場合は画像を長押しして保存してください。');}st('共有シートを開けませんでした。画像の長押し保存もできます。')}
 }
 async function share(btn,x){
  if(!Object.keys(q).length){st('商品を選んでから押してください。');return}
@@ -272,13 +312,13 @@ async function share(btn,x){
   return;
  }
  const data=r=>x?{files:[r.f],text:postText()}:{files:[r.f]};
- const ok=x?'共有シートで「X」を選ぶと、画像つきで投稿できます。':'共有シートを開きました。「画像を保存」を選んでください。';
+ const ok=x?'共有シートでXを選んで投稿できます。':'共有シートで「画像を保存」を選んでください。';
  if(cache&&cache.k===key()){openShare(btn,data(cache),ok);return}
  btn.disabled=true;btn.textContent='画像を作成中…';
- try{const r=await build();btn.disabled=false;btn.textContent=lab;await openShare(btn,data(r),ok)}
+ try{const r=await build();btn.disabled=false;btn.textContent=lab;if(r.k!==key()){warm();return}btn.classList.add('ready');st('画像ができました。もう一度押すと共有シートが開きます。')}
  catch(e){console.error(e);btn.disabled=false;btn.textContent=lab;st('画像の作成に失敗しました。リストをスクリーンショットしてください。')}
 }
-const sv=document.getElementById('sv'),px=document.getElementById('px');
+const sv=document.getElementById('sv'),px=document.getElementById('px');px.title='共有シートからXを選択（対応端末）';
 sv.addEventListener('click',()=>{sv.classList.remove('ready');share(sv,false)});
 px.addEventListener('click',()=>{px.classList.remove('ready');share(px,true)});
 }
