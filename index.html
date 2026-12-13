@@ -126,7 +126,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
   <b>注意事項（告知より）</b>
   <ul>
    <li>お一人様各商品3点まで。メンバー別の商品はメンバーごとに3点まで。STARGLOW OFFICIAL LIGHT STICKは1点まで。</li>
-   <li>サイズ・カラー違いはこの計算機では「同じ商品で合計3点まで」として数えています。</li>
+   <li>サイズ・カラー違いは、それぞれ3点まで選べます。</li>
    <li>特典はこのツアーグッズのみが対象で、他の商品とは合算できません。カートや確認メールには表示されず、商品と一緒に届きます。全18種からランダム、数量限定で上限に達し次第終了。</li>
    <li>決済はクレジットカード・Paidy。発送日の異なる商品と同時注文すると、すべて揃ってからの発送になります。</li>
    <li>送料は国内配送・1注文770円で試算しています。<a href="https://bmsg.shop/policies/legal-notice" target="_blank" rel="noopener">送料の公式案内</a></li><li>非公式のファンツールです。</li>
@@ -190,7 +190,7 @@ const G=[
  {h:'メンバープロデュース',
   l:[{id:'rui',n:'RUIの有線イヤホン',by:'RUI',p:6800},{id:'taiki',n:'TAIKI監修 A6ランクこだわり肉（スクイーズ）',by:'TAIKI',p:2900},{id:'kanon',n:'日穏の湯めぐりシリーズ〜タオルと温泉の素〜',by:'KANON',p:2900},{id:'goichi',n:'YELLOW GUY VOICE KEYRING',by:'GOICHI',p:2600},{id:'adam',n:'STARGLOW FACE ON（Official Face Pack）',by:'ADAM',p:3000}]},
  {h:'ツアーグッズ',
-  l:[{id:'ls',n:'STARGLOW OFFICIAL LIGHT STICK',p:7000,max:1},{id:'towel',n:'Face Towel',p:2500},{id:'teew',n:'S/S Tee (White)',p:4500,v:['S','M','L']},{id:'teeb',n:'S/S Tee (Black)',p:4500,v:['S','M','L']},{id:'hoodb',n:'Zip-Up Hoodie (Black)',p:12000,v:['M','L']},{id:'hoodg',n:'Zip-Up Hoodie (Grey)',p:12000,v:['M','L']},{id:'swb',n:'Sweatpants (Black)',p:9000,v:['M','L']},{id:'swg',n:'Sweatpants (Grey)',p:9000,v:['M','L']},{id:'beanie',n:'Beanie',p:3800},{id:'muffler',n:'Muffler',p:5000},{id:'fur',n:'Fur Bag',p:3800},{id:'mug',n:'Mug Cup',p:3500,v:['Red','Blue']},{id:'ribbon',n:'Aurora Ribbon Charm',p:1200,by:'BMSG SHOP限定'}]}
+  l:[{id:'ls',n:'STARGLOW OFFICIAL LIGHT STICK',p:7000,max:1},{id:'towel',n:'Face Towel',p:2500},{id:'teew',n:'S/S Tee (White)',p:4500,v:['S','M','L'],per:1},{id:'teeb',n:'S/S Tee (Black)',p:4500,v:['S','M','L'],per:1},{id:'hoodb',n:'Zip-Up Hoodie (Black)',p:12000,v:['M','L'],per:1},{id:'hoodg',n:'Zip-Up Hoodie (Grey)',p:12000,v:['M','L'],per:1},{id:'swb',n:'Sweatpants (Black)',p:9000,v:['M','L'],per:1},{id:'swg',n:'Sweatpants (Grey)',p:9000,v:['M','L'],per:1},{id:'beanie',n:'Beanie',p:3800},{id:'muffler',n:'Muffler',p:5000},{id:'fur',n:'Fur Bag',p:3800},{id:'mug',n:'Mug Cup',p:3500,v:['Red','Blue'],per:1},{id:'ribbon',n:'Aurora Ribbon Charm',p:1200,by:'BMSG SHOP限定'}]}
 ];
 const ALL=G.flatMap(g=>g.l);
 const K='sg-dawn-calc-v1';let q={};
@@ -226,7 +226,7 @@ function draw(){
   const u=used(it),m=it.max||3,lim=document.getElementById('l-'+it.id);
   document.getElementById('c-'+it.id).classList.toggle('on',u>0);
   const full=it.per?vs(it).some(v=>(q[it.id+'|'+v]||0)>=m):u>=m;
-  lim.textContent=it.per?`選択 ${u}点・各メンバー${m}点まで`:`${u} / ${m}点`+(it.v?"（全種合計）":"");
+  lim.textContent=it.per?`選択 ${u}点・各${it.v===M?"メンバー":it.id==="mug"?"カラー":"サイズ"}${m}点まで`:`${u} / ${m}点`;
   lim.classList.toggle('max',full);
  }
  const s=Math.floor(tot/8000),r=8000-tot%8000;
