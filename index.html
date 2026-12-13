@@ -172,7 +172,7 @@ dialog{color:var(--ink);background:var(--bg2);border:1px solid var(--line);borde
 dialog::backdrop{background:#000a}
 .sheet-head,.photo-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 16px;background:var(--bg2);border-bottom:1px solid var(--line)}
 .sheet-head button,.photo-head button{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);white-space:nowrap}
-.sum{margin:0;padding:14px 16px 20px;border-radius:0}.sum h2{font-size:24px}.sum .big{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}.big div{padding:10px 8px}.big small{font-size:11px;line-height:1.35}.big b{font-size:clamp(17px,5vw,30px);overflow-wrap:anywhere}
+.sum{margin:0;padding:14px 16px 20px;border-radius:0}.sum h2{font-size:24px}#basket[open] #cap>h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.sum .big{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}.big div{padding:10px 8px}.big small{font-size:11px;line-height:1.35}.big b{font-size:clamp(17px,5vw,30px);overflow-wrap:anywhere}
 .shipping{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px;align-items:center}.shipping strong{font-size:16px}.fee-note{font-size:11px;color:var(--mute);margin:2px 0 12px}
 #rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;align-items:center;padding:10px 0}.row-name{font-weight:700;overflow-wrap:anywhere}.row-price{white-space:nowrap;text-align:right}.row-edit{grid-column:1/-1;display:flex;align-items:center;gap:8px;justify-content:space-between}.row-edit .remove{min-height:44px;background:none;color:var(--mute);border:0;text-decoration:underline;font-size:13px}.row-edit .st{margin-left:auto}.row-edit .st button{font-size:20px}.row-qty{font-size:13px;color:var(--mute)}
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.acts button{border-radius:9px;padding:8px;font-size:14px;min-height:44px}.acts button:disabled{opacity:.55}
@@ -276,7 +276,7 @@ function build(){
   const r=capEl.getBoundingClientRect(),w=r.width+40,h=r.height+80;
   const sc=Math.max(1,Math.min(2,4096/w,4096/h,Math.sqrt(16e6/(w*h))));
   const c=await html2canvas(capEl,{backgroundColor:bg,scale:sc,logging:false,
-   onclone:d=>{const t=d.getElementById('ttl'),n=new Date();t.style.display='block';t.textContent=`STARGLOW 1st Arena Tour 2027 Aurora -The Dawn- ・ ${n.getFullYear()}/${n.getMonth()+1}/${n.getDate()}`;d.getElementById('cap').style.padding='16px';d.querySelectorAll('#rows .row-edit').forEach(el=>{el.querySelector('.st')?.remove();el.querySelector('.remove')?.remove()})},
+   onclone:d=>{const t=d.getElementById('ttl'),n=new Date();t.style.display='block';t.textContent=`STARGLOW 1st Arena Tour 2027 Aurora -The Dawn- ・ ${n.getFullYear()}/${n.getMonth()+1}/${n.getDate()}`;const sheet=d.getElementById('basket');Object.assign(sheet.style,{position:'absolute',top:'0',left:'0',margin:'0',maxHeight:'none',overflow:'visible',width:(r.width+32)+'px',maxWidth:'none',border:'0'});const cap=d.getElementById('cap');Object.assign(cap.style,{padding:'16px',width:r.width+'px'});Object.assign(cap.querySelector('h2').style,{position:'static',clipPath:'none',width:'auto',height:'auto',overflow:'visible'});d.querySelectorAll('#rows .row-edit').forEach(el=>{el.querySelector('.st')?.remove();el.querySelector('.remove')?.remove()})},
    ignoreElements:el=>el.tagName!=='STYLE'&&document.body.contains(el)&&el!==capEl&&!capEl.contains(el)&&!el.contains(capEl)});
   const blob=await new Promise((ok,ng)=>c.toBlob(b=>b?ok(b):ng(new Error('blob')),'image/png'));
   const res={k,c,f:new File([blob],FN,{type:'image/png'})};
@@ -298,7 +298,7 @@ function preview(c,note){pv.innerHTML=`<img src="${c.toDataURL('image/png')}" al
 function dl(f){const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=FN;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 async function openShare(btn,data,ok){
  try{await navigator.share(data);st(ok)}
- catch(e){if(e&&e.name==='AbortError'){st('共有をキャンセルしました。');return}if(cache){preview(cache.c,'共有できない場合は画像を長押しして保存してください。');}st('共有シートを開けませんでした。画像の長押し保存もできます。')}
+ catch(e){if(e&&e.name==='AbortError'){st('共有をキャンセルしました。');return}if(cache&&cache.k===key()){preview(cache.c,'共有できない場合は画像を長押しして保存してください。');}st('共有シートを開けませんでした。画像の長押し保存もできます。')}
 }
 async function share(btn,x){
  if(!Object.keys(q).length){st('商品を選んでから押してください。');return}
