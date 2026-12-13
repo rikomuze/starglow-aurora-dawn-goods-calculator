@@ -19,6 +19,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
 </head>
 <body>
 
@@ -87,22 +88,34 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .acts button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
 .acts button.p{background:var(--cy);border-color:var(--cy);color:#04122a;font-weight:700}
+.acts button.x{background:#000;border-color:#000;color:#fff;font-weight:700}
+.acts button.ready{box-shadow:0 0 0 3px var(--pk)}
+#shot{margin:12px 0 0;font-size:14px;color:var(--cy);min-height:1.4em}
+#pv{margin-top:10px}#pv img{display:block;width:100%;max-width:420px;border-radius:12px;border:1px solid var(--line)}#pv p{font-size:13px;color:var(--mute);margin:6px 0 0}
+.sum .ttl{display:none;font-size:14px;color:var(--mute);margin:-6px 0 12px}
 .note{margin:26px 0 0;font-size:14px;color:var(--mute)}
 .note ul{padding-left:1.2em;margin:6px 0}
 </style>
 <section class="wrap">
  <div class="sum" id="sum">
+ <div id="cap">
   <h2>購入リスト</h2>
+  <p class="ttl" id="ttl"></p>
   <div class="big">
    <div><small>合計（税込）</small><b id="tot">¥0</b></div>
    <div class="s"><small>アクリルステッカー</small><b id="stk">0枚</b></div>
    <div><small>次の1枚まで</small><b id="nx">¥8,000</b></div>
   </div>
   <ul id="rows"></ul>
-  <div class="acts">
-   <button class="p" id="cp">リストをコピー</button>
-   <button id="rs">リセット</button>
   </div>
+  <div class="acts">
+   <button class="p" id="sv" type="button">画像を保存（共有シート）</button>
+   <button class="x" id="px" type="button">𝕏 に画像を投稿</button>
+   <button id="cp" type="button">リストをコピー</button>
+   <button id="rs" type="button">リセット</button>
+  </div>
+  <p id="shot" role="status"></p>
+  <div id="pv" hidden></div>
  </div>
  <div class="note">
   <b>注意事項（告知より）</b>
@@ -204,6 +217,70 @@ rs.addEventListener('click',()=>{
  q={};arm=0;rs.textContent='リセット';draw();
 });
 draw();
+
+/* 画像保存：iPhoneは押してから時間が経つと共有シートが開かないので、リストが見えている間に裏で作っておく */
+const SITE='https://rikomuze.github.io/starglow-aurora-dawn-goods-calculator/',FN='starglow-aurora-dawn-goods.png';
+let canFiles=false;try{canFiles=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}))}catch(e){}
+let cache=null,pend=null;
+const key=()=>JSON.stringify(q);
+const capEl=document.getElementById('cap'),sumEl=document.getElementById('sum');
+function build(){
+ const k=key();
+ if(cache&&cache.k===k)return Promise.resolve(cache);
+ if(pend&&pend.k===k)return pend.p;
+ const p=(async()=>{
+  try{await document.fonts.ready}catch(e){}
+  if(!window.html2canvas)throw new Error('html2canvas not loaded');
+  const bg=getComputedStyle(sumEl).backgroundColor;
+  const r=capEl.getBoundingClientRect(),w=r.width+40,h=r.height+80;
+  const sc=Math.max(1,Math.min(2,4096/w,4096/h,Math.sqrt(16e6/(w*h))));
+  const c=await html2canvas(capEl,{backgroundColor:bg,scale:sc,logging:false,
+   onclone:d=>{const t=d.getElementById('ttl'),n=new Date();t.style.display='block';t.textContent=`STARGLOW 1st Arena Tour 2027 Aurora -The Dawn- ・ ${n.getFullYear()}/${n.getMonth()+1}/${n.getDate()}`;d.getElementById('cap').style.padding='20px'},
+   ignoreElements:el=>el.tagName!=='STYLE'&&document.body.contains(el)&&el!==capEl&&!capEl.contains(el)&&!el.contains(capEl)});
+  const blob=await new Promise((ok,ng)=>c.toBlob(b=>b?ok(b):ng(new Error('blob')),'image/png'));
+  const res={k,c,f:new File([blob],FN,{type:'image/png'})};
+  if(key()===k)cache=res;
+  return res;
+ })();
+ pend={k,p};
+ p.then(()=>{if(pend&&pend.k===k)pend=null},()=>{if(pend&&pend.k===k)pend=null});
+ return p;
+}
+let vis=false,wt=null;
+function warm(){clearTimeout(wt);if(!canFiles)return;wt=setTimeout(()=>{if(vis&&Object.keys(q).length)build().catch(()=>{})},700)}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{vis=es.some(e=>e.isIntersecting);if(vis)warm()});io.observe(sumEl)}
+list.addEventListener('click',warm);
+const shot=document.getElementById('shot'),pv=document.getElementById('pv');
+let stT=null;
+function st(m){shot.textContent=m||'';clearTimeout(stT);if(m)stT=setTimeout(()=>shot.textContent='',4000)}
+function postText(){const {tot,s}=draw();const n=Object.values(q).reduce((a,b)=>a+b,0);return `STARGLOW Aurora -The Dawn- 購入予定\n${n}点 ${y(tot)}（ステッカー${s}枚）\n${SITE}`}
+function preview(c,note){pv.innerHTML=`<img src="${c.toDataURL('image/png')}" alt="購入リストの画像"><p>${note}</p>`;pv.hidden=false}
+function dl(f){const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=FN;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+async function openShare(btn,data,ok){
+ try{await navigator.share(data);st(ok)}
+ catch(e){if(e&&e.name==='AbortError'){st('共有をキャンセルしました。');return}btn.classList.add('ready');st('画像ができました。もう一度押すと共有シートが開きます。')}
+}
+async function share(btn,x){
+ if(!Object.keys(q).length){st('商品を選んでから押してください。');return}
+ const lab=btn.textContent;
+ if(!canFiles){
+  if(x)window.open('https://x.com/intent/post?text='+encodeURIComponent(postText()),'_blank','noopener');
+  btn.disabled=true;btn.textContent='画像を作成中…';
+  try{const r=await build();dl(r.f);preview(r.c,x?'保存した画像を、Xの投稿画面で添付してください':'保存されない場合は、画像を長押し（右クリック）して保存してください');st(x?'画像を保存しました。Xの投稿画面で添付してください。':'画像を保存しました。')}
+  catch(e){console.error(e);st('画像の作成に失敗しました。リストをスクリーンショットしてください。')}
+  finally{btn.disabled=false;btn.textContent=lab}
+  return;
+ }
+ const data=r=>x?{files:[r.f],text:postText()}:{files:[r.f]};
+ const ok=x?'共有シートで「X」を選ぶと、画像つきで投稿できます。':'共有シートを開きました。「画像を保存」を選んでください。';
+ if(cache&&cache.k===key()){openShare(btn,data(cache),ok);return}
+ btn.disabled=true;btn.textContent='画像を作成中…';
+ try{const r=await build();btn.disabled=false;btn.textContent=lab;await openShare(btn,data(r),ok)}
+ catch(e){console.error(e);btn.disabled=false;btn.textContent=lab;st('画像の作成に失敗しました。リストをスクリーンショットしてください。')}
+}
+const sv=document.getElementById('sv'),px=document.getElementById('px');
+sv.addEventListener('click',()=>{sv.classList.remove('ready');share(sv,false)});
+px.addEventListener('click',()=>{px.classList.remove('ready');share(px,true)});
 }
 </script>
 </body>
