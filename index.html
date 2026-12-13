@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurora -The Dawn- グッズ計算機</title>
+<meta name="claude:search" content="STARGLOW 1st Arena Tour 2027「Aurora -The Dawn-」公式グッズの2次事前EC販売向け購入計算機。商品ごとにサイズ・カラー・メンバーと個数を選ぶと合計金額と、税込8,000円ごとにもらえるアクリルステッカーの枚数、次の1枚まであといくらかが分かる。オーロラ色の夜空のような濃紺の画面で、商品写真つきのカードと下部の合計バーで構成された買い物シミュレーター。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#060a1d;--bg2:#0c1433;--card:#101a3d;--line:#22305f;--ink:#eef2ff;--mute:#9aa6cf;--cy:#6fe3ff;--vi:#a98bff;--pk:#ff7ac8}
+:root[data-theme=light]{color-scheme:light;--bg:#eef3ff;--bg2:#e1e9ff;--card:#fff;--line:#c9d4f3;--ink:#0b1230;--mute:#4d5a85;--cy:#0a7fa8;--vi:#5b3fd1;--pk:#c22d85}
+@media (prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#eef3ff;--bg2:#e1e9ff;--card:#fff;--line:#c9d4f3;--ink:#0b1230;--mute:#4d5a85;--cy:#0a7fa8;--vi:#5b3fd1;--pk:#c22d85}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+h1,h2{font-family:Marcellus,"Zen Kaku Gothic New",serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:#050818;color:#eef2ff;padding:36px 0 30px}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:180%;background:radial-gradient(60% 40% at 25% 45%,#2bd3ff55,transparent 70%),radial-gradient(50% 35% at 70% 35%,#8b5cff66,transparent 70%),radial-gradient(40% 30% at 85% 70%,#ff6ac255,transparent 70%);filter:blur(10px)}
+.hero .wrap{position:relative;display:grid;gap:18px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+.hero small{display:block;color:#b9c4f0;font-size:14px;margin-bottom:8px}
+.hero h1{font-size:clamp(32px,6vw,52px)}
+.hero h1 span{display:block;font-family:"Zen Kaku Gothic New";font-weight:700;font-size:.5em;margin-top:10px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:#d4dbff}
+.facts b{color:#fff}
+.hero img{width:100%;max-width:420px;justify-self:end;border-radius:14px;box-shadow:0 20px 60px #0008}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero img{max-width:none;max-height:180px;object-fit:cover;justify-self:stretch}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <small>STARGLOW 1st Arena Tour 2027 Official Merch. 2次事前EC</small>
+   <h1>Aurora -The Dawn-<span>グッズ計算機</span></h1>
+   <div class="facts">
+    <div>販売 <b>12/14(月)18:00〜12/20(日)17:59</b></div>
+    <div>発送 <b>2027年1月中旬以降</b></div>
+    <div>特典 <b>税込¥8,000ごとにステッカー1枚</b></div>
+   </div>
+  </div>
+  <img src="img/sticker.webp" alt="Aurora Acrylic Sticker（BMSG SHOP Ver.）">
+ </div>
+</header>
+
+<style>
+.sec{padding:26px 0 6px}
+.sec h2{font-size:clamp(24px,4vw,32px);margin-bottom:4px}
+.sec p.d{margin:0 0 14px;color:var(--mute);font-size:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start}
+.it.on{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy) inset}
+.it img{width:96px;height:96px;object-fit:contain;border-radius:10px;background:linear-gradient(160deg,#1b3a8a,#0a1335)}
+.it h3{font-size:15px;line-height:1.35;margin:0}
+.it .pr{color:var(--cy);font-weight:700;font-size:15px;margin:2px 0 6px}
+.it .by{display:inline-block;font-size:12px;color:var(--pk);margin-bottom:2px}
+.vr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0}
+.vr+.vr{border-top:1px dashed var(--line)}
+.vr span{font-size:14px;color:var(--mute)}
+.st{display:flex;align-items:center;gap:2px}
+.st button{width:44px;height:40px;border:1px solid var(--line);background:var(--bg2);border-radius:10px;font-size:20px;line-height:1}
+.st button:disabled{opacity:.3;cursor:default}
+.st output{width:30px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.lim{font-size:12px;color:var(--mute);margin-top:4px}
+.lim.max{color:var(--pk)}
+</style>
+<main class="wrap" id="list"></main>
+
+<style>
+.sum{margin-top:28px;background:var(--bg2);border-radius:18px;padding:20px}
+.sum h2{font-size:28px;margin-bottom:12px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:16px}
+.big div{background:var(--card);border-radius:14px;padding:14px}
+.big small{display:block;color:var(--mute);font-size:13px}
+.big b{font-family:Marcellus,sans-serif;font-size:36px;line-height:1.1}
+.big .s b{color:var(--pk)}
+#rows{list-style:none;margin:0;padding:0}
+#rows li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+#rows li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.empty{color:var(--mute);font-size:14px;padding:6px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.acts button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.acts button.p{background:var(--cy);border-color:var(--cy);color:#04122a;font-weight:700}
+.note{margin:26px 0 0;font-size:14px;color:var(--mute)}
+.note ul{padding-left:1.2em;margin:6px 0}
+</style>
+<section class="wrap">
+ <div class="sum" id="sum">
+  <h2>購入リスト</h2>
+  <div class="big">
+   <div><small>合計（税込）</small><b id="tot">¥0</b></div>
+   <div class="s"><small>アクリルステッカー</small><b id="stk">0枚</b></div>
+   <div><small>次の1枚まで</small><b id="nx">¥8,000</b></div>
+  </div>
+  <ul id="rows"></ul>
+  <div class="acts">
+   <button class="p" id="cp">リストをコピー</button>
+   <button id="rs">リセット</button>
+  </div>
+ </div>
+ <div class="note">
+  <b>注意事項（告知より）</b>
+  <ul>
+   <li>お一人様各商品3点まで。メンバー別の商品はメンバーごとに3点まで。STARGLOW OFFICIAL LIGHT STICKは1点まで。</li>
+   <li>サイズ・カラー違いはこの計算機では「同じ商品で合計3点まで」として数えています。</li>
+   <li>特典はこのツアーグッズのみが対象で、他の商品とは合算できません。カートや確認メールには表示されず、商品と一緒に届きます。全18種からランダム、数量限定で上限に達し次第終了。</li>
+   <li>決済はクレジットカード・Paidy。発送日の異なる商品と同時注文すると、すべて揃ってからの発送になります。</li>
+   <li>商品写真は告知のラインナップ画像から切り出したものです。非公式のファンツールです。</li>
+  </ul>
+ </div>
+</section>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:#050818f2;color:#eef2ff;backdrop-filter:blur(8px);border-top:1px solid #2a3a75;z-index:5}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.bar .t{font-family:Marcellus,sans-serif;font-size:26px;line-height:1}
+.bar .m{flex:1;font-size:13px;color:#c4cdf5}
+.pg{height:6px;border-radius:9px;background:#22305f;margin-top:6px;overflow:hidden}
+.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6fe3ff,#a98bff,#ff7ac8);transition:width .3s}
+.bar a{color:#6fe3ff;font-size:14px;white-space:nowrap}
+</style>
+<div class="bar"><div class="wrap">
+ <div><div class="t" id="bt">¥0</div></div>
+ <div class="m"><div id="bm">あと¥8,000でステッカー1枚</div><div class="pg"><i id="bp"></i></div></div>
+ <a href="#sum">リスト</a>
+</div></div>
+
+<script>
+{
+const M=['RUI','TAIKI','KANON','GOICHI','ADAM'];
+const G=[
+ {h:'2nd Drop 追加アイテム',d:'MV衣装のセルフィーフォトカードと、ライトスティックのハンドストラップにもなるキーリング。',
+  l:[{id:'pc',n:'Photo Card Set',p:1300},{id:'key',n:'Keyring',p:2200,v:M,per:1}]},
+ {h:'メンバープロデュース',d:'「STAR STUDIO」で話題になったメンバー企画グッズ。',
+  l:[{id:'rui',n:'RUIの有線イヤホン',by:'RUI',p:6800},{id:'taiki',n:'TAIKI監修 A6ランクこだわり肉（スクイーズ）',by:'TAIKI',p:2900},{id:'kanon',n:'日穏の湯めぐりシリーズ〜タオルと温泉の素〜',by:'KANON',p:2900},{id:'goichi',n:'YELLOW GUY VOICE KEYRING',by:'GOICHI',p:2600},{id:'adam',n:'STARGLOW FACE ON（Official Face Pack）',by:'ADAM',p:3000}]},
+ {h:'ツアーグッズ',d:'1次販売からのラインナップ。',
+  l:[{id:'ls',n:'STARGLOW OFFICIAL LIGHT STICK',p:7000,max:1},{id:'towel',n:'Face Towel',p:2500},{id:'teew',n:'S/S Tee (White)',p:4500,v:['S','M','L']},{id:'teeb',n:'S/S Tee (Black)',p:4500,v:['S','M','L']},{id:'hoodb',n:'Zip-Up Hoodie (Black)',p:12000,v:['M','L']},{id:'hoodg',n:'Zip-Up Hoodie (Grey)',p:12000,v:['M','L']},{id:'swb',n:'Sweatpants (Black)',p:9000,v:['M','L']},{id:'swg',n:'Sweatpants (Grey)',p:9000,v:['M','L']},{id:'beanie',n:'Beanie',p:3800},{id:'muffler',n:'Muffler',p:5000},{id:'fur',n:'Fur Bag',p:3800},{id:'mug',n:'Mug Cup',p:3500,v:['Red','Blue']},{id:'ribbon',n:'Aurora Ribbon Charm',p:1200,by:'BMSG SHOP限定'}]}
+];
+const ALL=G.flatMap(g=>g.l);
+const K='sg-dawn-calc-v1';let q={};
+try{q=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){q={}}
+const y=n=>'¥'+n.toLocaleString('ja-JP');
+const vs=it=>it.v||[''];
+const used=it=>vs(it).reduce((s,v)=>s+(q[it.id+'|'+v]||0),0);
+const cap=(it,v)=>{const m=it.max||3;if(it.per)return m-(q[it.id+'|'+v]||0);return m-used(it)};
+
+const list=document.getElementById('list');
+list.innerHTML=G.map(g=>`<section class="sec"><h2>${g.h}</h2><p class="d">${g.d}</p><div class="grid">${g.l.map(it=>`
+<article class="it" id="c-${it.id}"><img src="img/${it.id}.webp" alt="" loading="lazy"><div>
+${it.by?`<span class="by">${it.by.includes('限定')?it.by:'Produced by '+it.by}</span>`:''}<h3>${it.n}</h3><div class="pr">${y(it.p)}</div>
+${vs(it).map(v=>`<div class="vr"><span>${v||'数量'}</span><div class="st"><button data-k="${it.id}|${v}" data-d="-1" aria-label="${it.n} ${v} を減らす">−</button><output id="o-${it.id}-${v}">0</output><button data-k="${it.id}|${v}" data-d="1" aria-label="${it.n} ${v} を増やす">+</button></div></div>`).join('')}
+<div class="lim" id="l-${it.id}"></div></div></article>`).join('')}</div></section>`).join('');
+
+function draw(){
+ let tot=0;const rows=[];
+ for(const it of ALL){
+  for(const v of vs(it)){
+   const k=it.id+'|'+v,n=q[k]||0;
+   document.getElementById(`o-${it.id}-${v}`).textContent=n;
+   for(const b of document.querySelectorAll(`[data-k="${CSS.escape(k)}"]`))b.disabled=+b.dataset.d<0?n<=0:cap(it,v)<=0;
+   if(n){tot+=n*it.p;rows.push([it.n+(v?`（${v}）`:''),n,n*it.p])}
+  }
+  const u=used(it),m=it.max||3,lim=document.getElementById('l-'+it.id);
+  document.getElementById('c-'+it.id).classList.toggle('on',u>0);
+  const full=it.per?vs(it).some(v=>(q[it.id+'|'+v]||0)>=m):u>=m;
+  lim.textContent=it.per?`メンバーごとに${m}点まで`:`${m}点まで`+(it.v?'（全種合計）':'');
+  lim.classList.toggle('max',full);
+ }
+ const s=Math.floor(tot/8000),r=8000-tot%8000;
+ document.getElementById('tot').textContent=y(tot);
+ document.getElementById('stk').textContent=s+'枚';
+ document.getElementById('nx').textContent=y(r);
+ document.getElementById('bt').textContent=y(tot);
+ document.getElementById('bm').textContent=(s?`ステッカー${s}枚 ・ `:'')+`あと${y(r)}で${s+1}枚目`;
+ document.getElementById('bp').style.width=(tot%8000)/80+'%';
+ document.getElementById('rows').innerHTML=rows.length?rows.map(r=>`<li><span>${r[0]} × ${r[1]}</span><span>${y(r[2])}</span></li>`).join(''):'<li class="empty">まだ何も選んでいません</li>';
+ try{localStorage.setItem(K,JSON.stringify(q))}catch(e){}
+ return {tot,s,rows};
+}
+
+list.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-k]');if(!b)return;
+ const k=b.dataset.k,d=+b.dataset.d,[id,v]=k.split('|'),it=ALL.find(x=>x.id===id);
+ if(d>0&&cap(it,v)<=0)return;
+ q[k]=Math.max(0,(q[k]||0)+d);if(!q[k])delete q[k];draw();
+});
+
+const cp=document.getElementById('cp');
+cp.addEventListener('click',async()=>{
+ const {tot,s,rows}=draw();
+ const t=['Aurora -The Dawn- 購入リスト',...rows.map(r=>`・${r[0]} ×${r[1]} ${y(r[2])}`),`合計 ${y(tot)}／ステッカー ${s}枚`].join('\n');
+ try{await navigator.clipboard.writeText(t);cp.textContent='コピーしました'}catch(e){cp.textContent='コピーできませんでした'}
+ setTimeout(()=>cp.textContent='リストをコピー',1800);
+});
+const rs=document.getElementById('rs');let arm=0;
+rs.addEventListener('click',()=>{
+ if(!arm){arm=1;rs.textContent='もう一度押すと全部消えます';setTimeout(()=>{arm=0;rs.textContent='リセット'},2500);return}
+ q={};arm=0;rs.textContent='リセット';draw();
+});
+draw();
+}
+</script>
+</body>
+</html>
