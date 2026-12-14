@@ -20,6 +20,10 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+
+<style id="muze-touch-default">/* Prevent unintended double-tap zoom; retain pinch zoom and scrolling. */
+:where(html,body,button,a,input,select,textarea,label,dialog,[role="button"],[onclick]){touch-action:manipulation}
+</style>
 </head>
 <body>
 
